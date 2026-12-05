@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Campus Placement Management Portal - Responsive Styles
+   ========================================================================== */
+
+/* Mobile backdrop for sidebar */
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(2px);
+  z-index: 1035;
+}
+
+.sidebar-backdrop.show {
+  display: block;
+}
+
+/* Tablet & Mobile Breakpoints */
+@media (max-width: 991.98px) {
+  .app-sidebar {
+    transform: translateX(-100%);
+  }
+
+  .app-sidebar.show {
+    transform: translateX(0);
+    box-shadow: var(--shadow-xl);
+  }
+
+  .app-main {
+    margin-left: 0 !important;
+  }
+
+  .app-topbar {
+    padding: 0 1rem;
+  }
+
+  .page-container {
+    padding: 1.25rem 1rem;
+  }
+
+  .calendar-day-cell {
+    min-height: 60px;
+    padding: 0.2rem;
+  }
+
+  .cal-event-pill {
+    font-size: 0.6rem;
+    padding: 0.1rem 0.25rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .metric-card-value {
+    font-size: 1.5rem;
+  }
+
+  .drive-header {
+    flex-wrap: wrap;
+  }
+
+  .calendar-weekday {
+    font-size: 0.7rem;
+  }
+
+  .saas-toast {
+    min-width: auto;
+    width: calc(100vw - 2rem);
+  }
+
+  .toast-container {
+    right: 1rem;
+    left: 1rem;
+    bottom: 1rem;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+}
+
+/* Table Responsive wrapper enhancements */
+.saas-table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: #ffffff;
+}
+
+.saas-table {
+  width: 100%;
+  margin-bottom: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.saas-table th {
+  background: #f8fafc;
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.saas-table td {
+  padding: 0.95rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.875rem;
+  color: var(--color-text-main);
+  vertical-align: middle;
+}
+
+.saas-table tr:last-child td {
+  border-bottom: none;
+}
+
+.saas-table tbody tr:hover td {
+  background-color: #f8fafc;
+}

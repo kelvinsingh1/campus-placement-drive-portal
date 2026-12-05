@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal - CampusPlacement SaaS</title>
+  
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Custom Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body style="background-color: var(--color-bg);">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="app-layout">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="app-sidebar" id="appSidebar">
+      <!-- Brand Header -->
+      <div class="sidebar-header">
+        <div class="sidebar-brand-icon">
+          <i class="bi bi-mortarboard-fill"></i>
+        </div>
+        <div class="sidebar-brand-text">Campus<span class="text-accent">Placement</span></div>
+        <span class="sidebar-badge">Student</span>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="sidebar-nav" id="studentNavTab">
+        <div class="sidebar-nav-section-title">Main Menu</div>
+        
+        <a class="sidebar-item active" data-view="dashboard" href="#">
+          <i class="bi bi-grid-1x2-fill"></i>
+          <span>Dashboard</span>
+        </a>
+
+        <a class="sidebar-item" data-view="profile" href="#">
+          <i class="bi bi-person-bounding-box"></i>
+          <span>My Profile</span>
+        </a>
+
+        <a class="sidebar-item" data-view="drives" href="#">
+          <i class="bi bi-briefcase-fill"></i>
+          <span>Placement Drives</span>
+          <span class="sidebar-counter" id="navBadgeEligible"></span>
+        </a>
+
+        <a class="sidebar-item" data-view="bookmarks" href="#">
+          <i class="bi bi-bookmark-star-fill"></i>
+          <span>Saved Drives</span>
+          <span class="sidebar-counter" id="navBadgeBookmarks"></span>
+        </a>
+
+        <a class="sidebar-item" data-view="applications" href="#">
+          <i class="bi bi-send-check-fill"></i>
+          <span>My Applications</span>
+          <span class="sidebar-counter" id="navBadgeApps"></span>
+        </a>
+
+        <div class="sidebar-nav-section-title">Schedule & Updates</div>
+
+        <a class="sidebar-item" data-view="calendar" href="#">
+          <i class="bi bi-calendar4-week"></i>
+          <span>Placement Calendar</span>
+        </a>
+
+        <a class="sidebar-item" data-view="notifications" href="#">
+          <i class="bi bi-bell-fill"></i>
+          <span>Notifications</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Footer User Card -->
+      <div class="sidebar-footer">
+        <div class="user-mini-card">
+          <div class="user-avatar" id="sidebarUserAvatar"></div>
+          <div class="flex-grow-1 overflow-hidden">
+            <div class="user-meta-name text-truncate" id="sidebarUserName"></div>
+            <div class="user-meta-role text-truncate" id="sidebarUserRole"></div>
+          </div>
+          <a href="../login.html" class="text-white-50 p-1" title="Sign Out">
+            <i class="bi bi-box-arrow-right fs-5"></i>
+          </a>
+        </div>
+        <div class="mt-2 pt-2 border-top border-secondary d-flex justify-content-between align-items-center">
+          <span class="text-muted small" style="font-size: 0.7rem;">Verified CGPA: <strong id="sidebarCgpaValue">—</strong></span>
+          <a href="../coordinator/index.html" class="text-accent small text-decoration-none" style="font-size: 0.72rem;">
+            Switch Role <i class="bi bi-arrow-left-right"></i>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="app-main">
+      
+      <!-- Topbar Header -->
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <!-- Mobile Sidebar Toggle -->
+          <button class="btn btn-sm btn-light border d-lg-none" type="button" id="mobileSidebarToggle" aria-label="Toggle Navigation">
+            <i class="bi bi-list fs-5"></i>
+          </button>
+          
+          <div class="topbar-title-badge d-none d-sm-inline-flex">
+            <i class="bi bi-mortarboard-fill text-accent"></i>
+            <span>Student Workspace</span>
+          </div>
+
+          <div class="input-group d-none d-md-flex" style="width: 280px;">
+            <span class="input-group-text bg-light border-end-0 py-1"><i class="bi bi-search text-muted small"></i></span>
+            <input type="text" class="form-control bg-light border-start-0 py-1 small" placeholder="Search drives, companies...">
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a href="../coordinator/index.html" class="btn btn-saas-secondary btn-sm d-none d-sm-inline-flex">
+            <i class="bi bi-arrow-left-right"></i> View as Coordinator
+          </a>
+
+          <!-- Notifications Bell -->
+          <div class="position-relative">
+            <button class="notif-btn" type="button" id="topbarNotifBtn" title="Notifications">
+              <i class="bi bi-bell"></i>
+              <span class="notif-badge" id="notifCountBadge">0</span>
+            </button>
+            <div class="notif-dropdown-panel" id="notifDropdownPanel">
+              <div class="p-3 border-bottom fw-bold text-main">Notifications</div>
+              <div id="notifDropdownList"></div>
+            </div>
+          </div>
+
+          <!-- User Menu Dropdown -->
+          <div class="dropdown">
+            <button class="btn btn-light border rounded-pill py-1 px-2 d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown">
+              <div class="user-avatar" style="width: 28px; height: 28px; font-size: 0.75rem;" id="topbarUserAvatar"></div>
+              <span class="fw-semibold text-main small d-none d-md-inline" id="topbarUserName"></span>
+              <i class="bi bi-chevron-down text-muted small"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+              <li><h6 class="dropdown-header">Student Account</h6></li>
+              <li><a class="dropdown-item small" href="#" data-view="profile"><i class="bi bi-person me-2"></i> My Profile</a></li>
+              <li><a class="dropdown-item small" href="#" data-view="applications"><i class="bi bi-send me-2"></i> My Applications</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item small" href="../coordinator/index.html"><i class="bi bi-shield me-2"></i> Switch to Coordinator</a></li>
+              <li><a class="dropdown-item small text-danger" href="../login.html"><i class="bi bi-box-arrow-right me-2"></i> Sign Out</a></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <!-- View Content Area -->
+      <main class="page-container" id="studentViewContent">
+
+        <!-- ===================================================================
+             1. DASHBOARD VIEW
+             =================================================================== -->
+        <div class="portal-view-container" id="view-dashboard" style="display:block;">
+          
+          <!-- Page Header -->
+          <div class="page-header">
+            <div>
+              <h1 class="page-title" id="dashWelcomeMessage">Welcome back 👋</h1>
+              <p class="page-subtitle">Track your placement eligibility, applications, and upcoming interview schedules.</p>
+            </div>
+            <div class="d-flex gap-2">
+              <a href="#" data-view="drives" class="btn btn-saas-primary">
+                <i class="bi bi-search"></i> Browse All Drives
+              </a>
+            </div>
+          </div>
+
+          <!-- Profile Completion Banner -->
+          <div class="saas-card p-3 mb-4 bg-white border">
+            <div class="row align-items-center g-3">
+              <div class="col-md-7">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                  <span class="fw-bold text-main">Profile Completion Score:</span>
+                  <span class="badge bg-success-subtle text-success border border-success-subtle fw-bold" id="dashProfileValue">—</span>
+                </div>
+                <div class="progress-track mb-1" style="height: 8px;">
+                  <div class="progress-fill" id="dashProfileProgress" style="width: 0%;"></div>
+                </div>
+                <div class="text-secondary small">Complete your profile for maximum visibility to recruiters.</div>
+              </div>
+              <div class="col-md-5 text-md-end">
+                <a href="#" data-view="profile" class="btn btn-saas-secondary btn-sm">
+                  <i class="bi bi-pencil-square"></i> Complete Profile
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 KPI Metrics Grid -->
+          <div class="row g-3 mb-4">
+            <div class="col-sm-6 col-xl-3">
+              <div class="metric-card">
+                <div class="metric-card-top">
+                  <span class="metric-card-title">Eligible Drives</span>
+                  <div class="metric-icon-wrap metric-icon-blue"><i class="bi bi-check2-circle"></i></div>
+                </div>
+                <div class="metric-card-value text-accent" id="metricEligibleDrives">0</div>
+                <div class="metric-card-subtext">Matching your CGPA & branch</div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+              <div class="metric-card">
+                <div class="metric-card-top">
+                  <span class="metric-card-title">Applied Drives</span>
+                  <div class="metric-icon-wrap metric-icon-green"><i class="bi bi-send"></i></div>
+                </div>
+                <div class="metric-card-value text-success" id="metricAppliedDrives">0</div>
+                <div class="metric-card-subtext">Active in recruitment pipeline</div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+              <div class="metric-card">
+                <div class="metric-card-top">
+                  <span class="metric-card-title">Shortlisted</span>
+                  <div class="metric-icon-wrap metric-icon-amber"><i class="bi bi-award"></i></div>
+                </div>
+                <div class="metric-card-value text-warning" id="metricShortlisted">0</div>
+                <div class="metric-card-subtext">Moved to Assessment & Rounds</div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+              <div class="metric-card">
+                <div class="metric-card-top">
+                  <span class="metric-card-title">Upcoming Deadlines</span>
+                  <div class="metric-icon-wrap metric-icon-purple"><i class="bi bi-clock-history"></i></div>
+                </div>
+                <div class="metric-card-value text-danger" id="metricDeadlines">0</div>
+                <div class="metric-card-subtext">Closing within next 30 days</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recommended Drives Row -->
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <div>
+              <h3 class="h3 mb-0 text-main">Recommended Drives For You</h3>
+              <p class="text-secondary small mb-0">High-CTC opportunities matching your CGPA and branch.</p>
+            </div>
+            <a href="#" data-view="drives" class="text-accent small fw-semibold">View All Drives &rarr;</a>
+          </div>
+
+          <div class="row g-4 mb-4" id="dashRecommendedDrives">
+            <!-- JS fills drive cards dynamically -->
+          </div>
+
+          <!-- Two-Column Layout: Recent Applications & Upcoming Events -->
+          <div class="row g-4">
+            <div class="col-lg-8">
+              <div class="saas-card p-4">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <h4 class="fw-bold text-main mb-0">Recent Applications</h4>
+                  <a href="#" data-view="applications" class="text-accent small fw-semibold">View All &rarr;</a>
+                </div>
+                <div class="saas-table-responsive">
+                  <table class="saas-table">
+                    <thead>
+                      <tr>
+                        <th>Company & Role</th>
+                        <th>CTC</th>
+                        <th>Applied On</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dashRecentApplications">
+                      <!-- JS fills rows dynamically -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Upcoming Events Widget -->
+            <div class="col-lg-4">
+              <div class="saas-card p-4 h-100">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <h4 class="fw-bold text-main mb-0">Upcoming Events</h4>
+                  <a href="#" data-view="calendar" class="text-accent small fw-semibold">Calendar &rarr;</a>
+                </div>
+                <div class="d-flex flex-column gap-3" id="dashUpcomingEvents">
+                  <!-- JS fills event items dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Notifications Section -->
+          <div class="mt-4">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <h4 class="fw-bold text-main mb-0">Recent Notifications</h4>
+              <a href="#" data-view="notifications" class="text-accent small fw-semibold">View All &rarr;</a>
+            </div>
+            <div id="dashRecentNotifications">
+              <!-- JS fills notification items dynamically -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ===================================================================
+             2. MY PROFILE VIEW
+             =================================================================== -->
+        <div class="portal-view-container" id="view-profile" style="display:none;">
+          
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Candidate Profile</h1>
+              <p class="page-subtitle">Keep your verified academic record, contact details, and tech stack updated.</p>
+            </div>
+            <div>
+              <button class="btn btn-saas-primary" onclick="StudentApp.saveProfile()">
+                <i class="bi bi-check2"></i> Save Profile
+              </button>
+            </div>
+          </div>
+
+          <!-- Profile Error Alert -->
+          <div class="alert alert-danger border-0 rounded-3 shadow-sm d-flex align-items-center gap-2 mb-4" id="profileErrorAlert" style="display:none;">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            <span id="profileErrorMessage"></span>
+          </div>
+
+          <div class="row g-4">
+            <!-- Left Column: Primary Details -->
+            <div class="col-lg-8">
+              <div class="saas-card p-4 mb-4">
+                <h4 class="fw-bold text-main mb-3">Academic & Personal Information</h4>
+                
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label text-secondary small fw-semibold">Full Legal Name</label>
+                    <input type="text" class="form-control filter-input" id="profileName">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label text-secondary small fw-semibold">University Roll / Student ID</label>
+                    <input type="text" class="form-control filter-input" id="profileStudentId">
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label text-secondary small fw-semibold">Official University Email</label>
+                    <input type="email" class="form-control filter-input" id="profileEmail">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label text-secondary small fw-semibold">Phone Number</label>
+                    <input type="text" class="form-control filter-input" id="profilePhone">
+                  </div>
+
+                  <div class="col-md-4">
+                    <label class="form-label text-secondary small fw-semibold">Degree / Course</label>
+                    <input type="text" class="form-control filter-input" id="profileCourse">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label text-secondary small fw-semibold">Engineering Branch</label>
+                    <select class="form-select filter-input" id="profileBranch">
+                      <option value="CSE">Computer Science & Engineering</option>
+                      <option value="IT">Information Technology</option>
+                      <option value="ECE">Electronics & Communication</option>
+                      <option value="ME">Mechanical Engineering</option>
+                      <option value="EE">Electrical Engineering</option>
+                      <option value="CE">Civil Engineering</option>
+                    </select>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label text-secondary small fw-semibold">Graduation Batch</label>
+                    <input type="number" class="form-control filter-input" id="profileGraduationYear">
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label text-secondary small fw-semibold">
+                      Current Verified CGPA (0.00 to 10.00)
+                    </label>
+                    <div class="input-group">
+                      <input type="number" step="0.01" min="0" max="10" class="form-control filter-input fw-bold" id="profileCgpa">
+                      <span class="input-group-text bg-light text-secondary small">/ 10.00</span>
+                    </div>
+                    <div class="form-text small">CGPA is verified by the registrar and directly drives company eligibility.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Projects Section -->
+              <div class="saas-card p-4">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <div>
+                    <h4 class="fw-bold text-main mb-0">Technical Projects</h4>
+                    <p class="text-secondary small mb-0">Showcase your notable engineering repositories and deployments.</p>
+                  </div>
+                </div>
+
+                <!-- Existing Projects Container -->
+                <div id="profileProjectsContainer" class="mb-4">
+                  <!-- JS fills project cards dynamically -->
+                </div>
+
+                <!-- Add New Project Form -->
+                <div class="p-3 rounded bg-light border">
+                  <h6 class="fw-semibold text-main mb-3">Add New Project</h6>
+                  <div class="row g-2">
+                    <div class="col-md-4">
+                      <input type="text" class="form-control filter-input" id="newProjectTitle" placeholder="Project title">
+                    </div>
+                    <div class="col-md-4">
+                      <input type="text" class="form-control filter-input" id="newProjectDesc" placeholder="Short description">
+                    </div>
+                    <div class="col-md-3">
+                      <input type="text" class="form-control filter-input" id="newProjectLink" placeholder="GitHub / URL">
+                    </div>
+                    <div class="col-md-1">
+                      <button class="btn btn-saas-primary w-100" onclick="StudentApp.addProjectFromInputs()">
+                        <i class="bi bi-plus-lg"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Skills & Guidelines -->
+            <div class="col-lg-4">
+              <!-- Technical Skills Tag Card -->
+              <div class="saas-card p-4 mb-4">
+                <h5 class="fw-bold text-main mb-3">Technical Skills</h5>
+                <div class="input-group mb-3">
+                  <input type="text" class="form-control filter-input" id="profileSkillInput" placeholder="e.g. Docker, TypeScript">
+                  <button class="btn btn-saas-secondary btn-sm" type="button" onclick="StudentApp.addSkill()">Add</button>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2" id="profileSkillsContainer">
+                  <!-- JS fills skill tags dynamically -->
+                </div>
+              </div>
+
+              <!-- Business Rules Notice Card -->
+              <div class="saas-card p-4 bg-light border">
+                <h6 class="fw-bold text-main mb-2"><i class="bi bi-shield-check text-success"></i> Strict Profile Rules</h6>
+                <ul class="text-secondary small ps-3 mb-0 d-flex flex-column gap-2">
+                  <li>CGPA changes must adhere to university grades (0.00 - 10.00).</li>
+                  <li>Branch and batch changes require coordinator validation.</li>
+                  <li>No backlog or resume file upload required on this portal.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ===================================================================
+             3. PLACEMENT DRIVES VIEW
+             =================================================================== -->
+        <div class="portal-view-container" id="view-drives" style="display:none;">
+          
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Active Placement Drives</h1>
+              <p class="page-subtitle">Discover opportunities, verify your eligibility, and register before company deadlines.</p>
+            </div>
+          </div>
+
+          <!-- Multi-faceted Filter Bar -->
+          <div class="filter-bar mb-4">
+            <div class="row g-2 align-items-center">
+              <div class="col-lg-4">
+                <div class="input-group">
+                  <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                  <input type="text" class="form-control filter-input border-start-0" id="driveSearchInput" placeholder="Search company or role..." onkeyup="StudentApp.renderDrives()">
+                </div>
+              </div>
+              <div class="col-sm-6 col-lg-2">
+                <select class="form-select filter-input" id="driveBranchFilter" onchange="StudentApp.renderDrives()">
+                  <option value="ALL">All Branches</option>
+                  <option value="CSE">CSE</option>
+                  <option value="IT">IT</option>
+                  <option value="ECE">ECE</option>
+                  <option value="ME">Mechanical</option>
+                  <option value="EE">Electrical</option>
+                  <option value="CE">Civil</option>
+                </select>
+              </div>
+              <div class="col-sm-6 col-lg-2">
+                <select class="form-select filter-input" id="driveEligibilityFilter" onchange="StudentApp.renderDrives()">
+                  <option value="ALL">All Eligibility</option>
+                  <option value="ELIGIBLE_ONLY">Eligible Only</option>
+                  <option value="OPEN_ONLY">Open Drives Only</option>
+                </select>
+              </div>
+              <div class="col-sm-6 col-lg-2">
+                <select class="form-select filter-input" id="driveSortFilter" onchange="StudentApp.renderDrives()">
+                  <option value="LATEST">Sort: Latest First</option>
+                  <option value="DEADLINE">Sort: Approaching Deadline</option>
+                  <option value="SALARY">Sort: Highest CTC</option>
+                </select>
+              </div>
+              <div class="col-sm-6 col-lg-2 text-lg-end">
+                <button class="btn btn-saas-secondary w-100" onclick="StudentApp.resetDriveFilters()">
+                  <i class="bi bi-arrow-counterclockwise"></i> Reset
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Drives Cards Grid -->
+          <div class="row g-4" id="drivesListContainer">
+            <!-- JS fills drive cards dynamically -->
+          </div>
+
+        </div>
+
+        <!-- ===================================================================
+             4. SAVED DRIVES VIEW (BOOKMARKS)
+             =================================================================== -->
+        <div class="portal-view-container" id="view-bookmarks" style="display:none;">
+          
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Saved Placement Drives</h1>
+              <p class="page-subtitle">Your bookmarked opportunities. Bookmarks are for your reference and do NOT count as official submissions.</p>
+            </div>
+            <a href="#" data-view="drives" class="btn btn-saas-primary">
+              <i class="bi bi-plus-lg"></i> Explore More Drives
+            </a>
+          </div>
+
+          <div class="alert alert-info border-0 rounded-3 shadow-sm d-flex align-items-center gap-2 mb-4">
+            <i class="bi bi-info-circle-fill text-accent fs-5"></i>
+            <span class="small"><strong>Note:</strong> Bookmarking an opportunity saves it to your shortlist. You must click <strong>Apply Now</strong> to submit your official application before the deadline.</span>
+          </div>
+
+          <div class="row g-4" id="bookmarksListContainer">
+            <!-- JS fills bookmarked drive cards dynamically -->
+          </div>
+
+        </div>
+
+        <!-- ===================================================================
+             5. MY APPLICATIONS VIEW
+             =================================================================== -->
+        <div class="portal-view-container" id="view-applications" style="display:none;">
+          
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">My Applications Tracker</h1>
+              <p class="page-subtitle">Real-time status updates and coordinator audit histories for all your submissions.</p>
+            </div>
+            <a href="#" data-view="drives" class="btn btn-saas-primary">
+              <i class="bi bi-plus-lg"></i> Apply to New Drive
+            </a>
+          </div>
+
+          <div class="saas-card">
+            <div class="saas-table-responsive">
+              <table class="saas-table">
+                <thead>
+                  <tr>
+                    <th>Company</th>
+                    <th>Role & CTC</th>
+                    <th>Applied Date</th>
+                    <th>Status & Remarks</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="studentApplicationsTableBody">
+                  <!-- JS fills rows dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ===================================================================
+             6. PLACEMENT CALENDAR VIEW
+             =================================================================== -->
+        <div class="portal-view-container" id="view-calendar" style="display:none;">
+          
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Placement Calendar</h1>
+              <p class="page-subtitle">Keep track of registration deadlines, online coding tests, and scheduled interview slots.</p>
+            </div>
+            <div class="d-flex gap-2">
+              <span class="meta-tag meta-tag-ctc"><span class="badge bg-danger p-1 me-1"></span> Red: Deadlines</span>
+              <span class="meta-tag"><span class="badge bg-purple p-1 me-1" style="background:#7e22ce;"></span> Purple: Tests</span>
+              <span class="meta-tag"><span class="badge bg-primary p-1 me-1"></span> Blue: Interviews</span>
+            </div>
+          </div>
+
+          <div class="calendar-wrapper">
+            <!-- Header bar with month navigation -->
+            <div class="calendar-header-bar">
+              <div class="d-flex align-items-center gap-3">
+                <h3 class="h3 mb-0 text-main fw-bold" id="calendarMonthTitle"></h3>
+              </div>
+              <div class="btn-group">
+                <button class="btn btn-saas-secondary btn-sm" onclick="StudentApp.prevCalendarMonth()"><i class="bi bi-chevron-left"></i> Previous</button>
+                <button class="btn btn-saas-secondary btn-sm" onclick="StudentApp.resetCalendarToCurrent()">Today</button>
+                <button class="btn btn-saas-secondary btn-sm" onclick="StudentApp.nextCalendarMonth()">Next <i class="bi bi-chevron-right"></i></button>
+              </div>
+            </div>
+
+            <!-- Calendar Grid -->
+            <div class="calendar-grid" id="calendarDaysGrid">
+              <div class="calendar-weekday">Sun</div>
+              <div class="calendar-weekday">Mon</div>
+              <div class="calendar-weekday">Tue</div>
+              <div class="calendar-weekday">Wed</div>
+              <div class="calendar-weekday">Thu</div>
+              <div class="calendar-weekday">Fri</div>
+              <div class="calendar-weekday">Sat</div>
+              <!-- JS fills day cells dynamically -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ===================================================================
+             7. NOTIFICATIONS VIEW
+             =================================================================== -->
+        <div class="portal-view-container" id="view-notifications" style="display:none;">
+          
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Notification Center</h1>
+              <p class="page-subtitle">Application updates, interview alerts, and announcement notices.</p>
+            </div>
+            <button class="btn btn-saas-secondary" onclick="StudentApp.markAllNotificationsRead()">
+              <i class="bi bi-check2-all"></i> Mark All as Read
+            </button>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-12" id="notificationsListFull">
+              <!-- JS fills notification items dynamically -->
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 1: DRIVE DETAILS INSPECTION
+       ========================================================================= -->
+  <div class="modal fade" id="driveDetailsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title" id="driveDetailsModalTitle"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="driveDetailsModalBody"></div>
+        <div class="modal-footer border-top" id="driveDetailsModalFooter"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 2: APPLICATION AUDIT TIMELINE
+       ========================================================================= -->
+  <div class="modal fade" id="timelineModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title" id="timelineModalTitle"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="timelineModalBody"></div>
+        <div class="modal-footer border-top">
+          <button type="button" class="btn btn-saas-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Application Scripts -->
+  <script src="../js/data/seed-data.js"></script>
+  <script src="../js/core/storage.js"></script>
+  <script src="../js/core/auth.js"></script>
+  <script src="../js/core/utils.js"></script>
+  <script src="../js/components/layout.js"></script>
+  <script src="../js/student/student-app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      window.StorageEngine.init();
+      StudentApp.init();
+    });
+  </script>
+</body>
+</html>
